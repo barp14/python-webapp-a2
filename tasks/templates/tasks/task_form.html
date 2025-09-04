@@ -46,4 +46,10 @@
         </form>
     </div>
 </div>
+
+{% if form.instance.id %}
+    <h5 class="card-title">
+        <a href="{% url 'tarefa_detalhe' form.instance.id %}">{{ form.instance.titulo }}</a>
+    </h5>
+{% endif %}
 {% endblock %}

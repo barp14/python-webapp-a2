@@ -13,7 +13,9 @@
                     {% if tarefa.status == 'pendente' %}
                         <div class="card task-card">
                             <div class="card-body">
-                                <h5 class="card-title">{{ tarefa.titulo }}</h5>
+                                <h5 class="card-title">
+                                    <a href="{% url 'tarefa_detalhe' tarefa.id %}">{{ tarefa.titulo }}</a>
+                                </h5>
                                 <p class="card-text">{{ tarefa.descricao }}</p>
                             </div>
                         </div>
@@ -24,7 +26,9 @@
                     {% if tarefa.status == 'pendente' %}
                         <div class="card task-card">
                             <div class="card-body">
-                                <h5 class="card-title">{{ tarefa.titulo }}</h5>
+                                <h5 class="card-title">
+                                    <a href="{% url 'tarefa_detalhe' tarefa.id %}">{{ tarefa.titulo }}</a>
+                                </h5>
                                 <p class="card-text">{{ tarefa.descricao }}</p>
                             </div>
                         </div>
@@ -44,7 +48,9 @@
                     {% if tarefa.status == 'em_andamento' %}
                         <div class="card task-card">
                             <div class="card-body">
-                                <h5 class="card-title">{{ tarefa.titulo }}</h5>
+                                <h5 class="card-title">
+                                    <a href="{% url 'tarefa_detalhe' tarefa.id %}">{{ tarefa.titulo }}</a>
+                                </h5>
                                 <p class="card-text">{{ tarefa.descricao }}</p>
                             </div>
                         </div>
@@ -55,7 +61,9 @@
                     {% if tarefa.status == 'em_andamento' %}
                         <div class="card task-card">
                             <div class="card-body">
-                                <h5 class="card-title">{{ tarefa.titulo }}</h5>
+                                <h5 class="card-title">
+                                    <a href="{% url 'tarefa_detalhe' tarefa.id %}">{{ tarefa.titulo }}</a>
+                                </h5>
                                 <p class="card-text">{{ tarefa.descricao }}</p>
                             </div>
                         </div>
@@ -75,7 +83,9 @@
                     {% if tarefa.status == 'concluida' %}
                         <div class="card task-card">
                             <div class="card-body">
-                                <h5 class="card-title">{{ tarefa.titulo }}</h5>
+                                <h5 class="card-title">
+                                    <a href="{% url 'tarefa_detalhe' tarefa.id %}">{{ tarefa.titulo }}</a>
+                                </h5>
                                 <p class="card-text">{{ tarefa.descricao }}</p>
                             </div>
                         </div>
@@ -86,7 +96,9 @@
                     {% if tarefa.status == 'concluida' %}
                         <div class="card task-card">
                             <div class="card-body">
-                                <h5 class="card-title">{{ tarefa.titulo }}</h5>
+                                <h5 class="card-title">
+                                    <a href="{% url 'tarefa_detalhe' tarefa.id %}">{{ tarefa.titulo }}</a>
+                                </h5>
                                 <p class="card-text">{{ tarefa.descricao }}</p>
                             </div>
                         </div>

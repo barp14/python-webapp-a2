@@ -6,6 +6,9 @@
         <h1>{{ tarefa.titulo }}</h1>
     </div>
     <div class="card-body">
+        <h5 class="card-title">
+            <a href="{% url 'tarefa_detalhe' tarefa.id %}">{{ tarefa.titulo }}</a>
+        </h5>
         <p><strong>Status:</strong> {{ tarefa.get_status_display }}</p>
         <p><strong>Criado em:</strong> {{ tarefa.data_criacao }}</p>
         <p><strong>Responsável:</strong> {{ tarefa.responsavel.username }}</p>
