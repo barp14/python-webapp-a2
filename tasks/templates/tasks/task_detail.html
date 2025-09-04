@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h1>{{ tarefa.titulo }}</h1>
+    </div>
+    <div class="card-body">
+        <p><strong>Status:</strong> {{ tarefa.get_status_display }}</p>
+        <p><strong>Criado em:</strong> {{ tarefa.data_criacao }}</p>
+        <p><strong>Responsável:</strong> {{ tarefa.responsavel.username }}</p>
+        <p><strong>Atribuído para:</strong> {{ tarefa.atribuida_para.username|default:"Não atribuído" }}</p>
+        <p>{{ tarefa.descricao }}</p>
+        
+        <div class="mt-4">
+            <a href="{% url 'tarefa_editar' tarefa.id %}" class="btn btn-primary">Editar</a>
+            <a href="{% url 'tarefa_excluir' tarefa.id %}" class="btn btn-danger">Excluir</a>
+            <a href="{% url 'dashboard' %}" class="btn btn-secondary">Voltar ao Dashboard</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

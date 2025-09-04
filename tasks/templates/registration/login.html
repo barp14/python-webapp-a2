@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h2>Entrar</h2>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="id_username" class="form-label">Usuário</label>
+                {{ form.username.errors }}
+                <input type="text" class="form-control" id="id_username" name="username">
+            </div>
+            
+            <div class="mb-3">
+                <label for="id_password" class="form-label">Senha</label>
+                {{ form.password.errors }}
+                <input type="password" class="form-control" id="id_password" name="password">
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Entrar</button>
+            <a href="{% url 'registrar' %}" class="btn btn-link">Não tem uma conta? Registrar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

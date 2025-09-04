@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h2>{% if form.instance.id %}Editar Tarefa{% else %}Nova Tarefa{% endif %}</h2>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="id_titulo" class="form-label">Título</label>
+                {{ form.titulo.errors }}
+                <input type="text" class="form-control" id="id_titulo" name="titulo" value="{{ form.titulo.value|default:'' }}">
+            </div>
+            
+            <div class="mb-3">
+                <label for="id_descricao" class="form-label">Descrição</label>
+                {{ form.descricao.errors }}
+                <textarea class="form-control" id="id_descricao" name="descricao" rows="3">{{ form.descricao.value|default:'' }}</textarea>
+            </div>
+            
+            <div class="mb-3">
+                <label for="id_status" class="form-label">Status</label>
+                {{ form.status.errors }}
+                <select class="form-control" id="id_status" name="status">
+                    {% for value, label in form.fields.status.choices %}
+                        <option value="{{ value }}" {% if form.status.value == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="mb-3">
+                <label for="id_atribuida_para" class="form-label">Atribuir para</label>
+                {{ form.atribuida_para.errors }}
+                <select class="form-control" id="id_atribuida_para" name="atribuida_para">
+                    <option value="">--Selecione o usuário--</option>
+                    {% for usuario in form.fields.atribuida_para.queryset %}
+                        <option value="{{ usuario.id }}" {% if form.atribuida_para.value == usuario.id %}selected{% endif %}>{{ usuario.username }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Salvar</button>
+            <a href="{% url 'dashboard' %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
